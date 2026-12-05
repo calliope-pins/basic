@@ -9,7 +9,8 @@
         "main.ts",
         "README.md",
         "basic.ts",
-        "basic-v3.ts"
+        "basic-v3.ts",
+        "motor.ts"
     ],
     "testFiles": [
         "test.ts"
@@ -24,5 +25,5 @@
     "supportedTargets": [
         "calliopemini"
     ],
-    "preferredEditor": "tsprj"
+    "preferredEditor": "blocksprj"
 }
