@@ -10,7 +10,8 @@
         "README.md",
         "basic.ts",
         "basic-v3.ts",
-        "motors.ts"
+        "motors.ts",
+        "rgbleds.ts"
     ],
     "testFiles": [
         "test.ts"
