@@ -47,7 +47,7 @@ So kann getestet werden, ob das Ereignis einen Handler hat:
 
 */ {
 
-    receiver.onDualMotorPower(function (motor: Motor, duty_percent) {
+    motors.onDualMotorPower(function (motor: Motor, duty_percent) {
         motors.dualMotorPower(motor, duty_percent)
     })
 
