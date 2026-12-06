@@ -1,10 +1,9 @@
 
 namespace basic // basic.ts
-/*
-*/ {
- 
+{
 
-    let q_showString = ""
+
+    let q_showString = "" // der zuletzt angezeigte Text
 
     //% group="LED matrix"
     //% block="zeige Text wenn geändert %text" blockGap=8 weight=96
@@ -29,25 +28,56 @@ namespace basic // basic.ts
     //% text.shadow=basic_text
     export function comment(text: any): void { }
 
-    //% group="Logik" subcategory=Funktionen
+
+
+    //% group="Text (string)" subcategory=Funktionen
+    //% block="Zeichencode aus Text %text || an %index" weight=6
+    //% index.defl=0
+    export function charCodeAt(text: string, index = 0): number {
+        return text.charCodeAt(index)
+    }
+
+    //% group="Text (string)" subcategory=Funktionen
+    //% block="Text aus Zeichencode %code"  weight=5
+    export function fromCharCode(code: number): string {
+        return String.fromCharCode(code)
+    }
+
+
+
+    //% group="Logik (boolean)" subcategory=Funktionen
     //% block="Simulator" weight=7
     export function simulator() {
         return "€".charCodeAt(0) == 8364
     }
 
-    //% group="Logik" subcategory=Funktionen
+    //% group="Logik (boolean)" subcategory=Funktionen
     //% block="%i0 zwischen %i1 und %i2" weight=6
     export function between(i0: number, i1: number, i2: number): boolean {
         return (i0 >= i1 && i0 <= i2)
     }
 
-    //% group="Mathematik" subcategory=Funktionen
+
+
+    //% group="Mathematik (number)" subcategory=Funktionen
+    //% block="runden %x Kommastellen %digits" weight=4
+    export function roundWithPrecision(x: number, digits: number): number {
+        return Math.roundWithPrecision(x, digits)
+    }
+
+    //% group="Mathematik (number)" subcategory=Funktionen
     //% block="mapInt32 %value|from low %fromLow|high %fromHigh|to low %toLow|high %toHigh" weight=3
     //% fromLow.defl=1 fromHigh.defl=255 toLow.defl=-100 toHigh.defl=100
     //% inlineInputMode=inline
     export function mapInt32(value: number, fromLow: number, fromHigh: number, toLow: number, toHigh: number): number {
         // return ((value - fromLow) * (toHigh - toLow)) / (fromHigh - fromLow) + toLow
         return Math.idiv(Math.imul(value - fromLow, toHigh - toLow), fromHigh - fromLow) + toLow
+    }
+
+    //% group="Mathematik (number)" subcategory=Funktionen
+    //% block="π" weight=2
+    export function pi(): number {
+        return Math.PI
     }
 
 } // basic.ts
