@@ -12,7 +12,8 @@
         "basic.ts",
         "basic-v3.ts",
         "motors.ts",
-        "rgbleds.ts"
+        "rgbleds.ts",
+        "pins.ts"
     ],
     "testFiles": [
         "test.ts"
