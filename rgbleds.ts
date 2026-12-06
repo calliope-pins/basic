@@ -1,7 +1,7 @@
 
 namespace basic { // rgbleds.ts color=#54C9C9
 
-    // ========== group="RGB LEDs (v3)" subcategory="Aktoren"
+    // ========== group="RGB LEDs (v3)"
 
     export enum eRgbLed { a, b, c } // Index im Array
     let n_RgbLed = 0 // aktueller Wert v1 v2
@@ -43,9 +43,9 @@ namespace basic { // rgbleds.ts color=#54C9C9
 
 
 
-    // ========== group="RGB LEDs (Calliope v1 v2 v3)" subcategory="RGB LEDs" color=#54C9C9
+    // ========== group="RGB LED" subcategory="RGB LEDs" advanced=1
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
+    //% group="RGB LED" advanced=1
     //% block="%color" weight=8
     //% color.shadow="colorNumberPicker"
     //% blockSetVariable=Farbe
@@ -53,8 +53,25 @@ namespace basic { // rgbleds.ts color=#54C9C9
 
 
 
+    // ========== group="RGB LEDs (Calliope v1 v2 v3)" subcategory="RGB LEDs" color=#54C9C9
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
+
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" advanced=1
+    //% block="RGB LEDs a %color1 b %color2 c %color3 || Helligkeit %helligkeit \\%" weight=7
+    //% color1.shadow="colorNumberPicker" color1.defl=Colors.Off
+    //% color2.shadow="colorNumberPicker" color2.defl=Colors.Off
+    //% color3.shadow="colorNumberPicker" color3.defl=Colors.Off
+    //% brightness.min=5 brightness.max=100 brightness.defl=20
+    //% inlineInputMode=inline
+    export function setLedColors3(color1: number, color2: number, color3: number, brightness = 20) {
+        if (onSetLedColorsHandler3)
+            onSetLedColorsHandler3(color1, color2, color3, brightness) // v3 Ereignis Block auslösen, nur wenn benutzt
+        else
+            basic.setLedColor(color1) // v1 v2
+    }
+
+
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" advanced=1
     //% block="RGB LED %led %color || %on blinken %blinken Helligkeit %helligkeit \\%" weight=5
     //% led.shadow=basic_RgbLed
     //% color.shadow="colorNumberPicker" color.defl=Colors.Off
@@ -78,23 +95,9 @@ namespace basic { // rgbleds.ts color=#54C9C9
     }
 
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
-    //% block="RGB LEDs a %color1 b %color2 c %color3 || Helligkeit %helligkeit \\%" weight=4
-    //% color1.shadow="colorNumberPicker" color1.defl=Colors.Off
-    //% color2.shadow="colorNumberPicker" color2.defl=Colors.Off
-    //% color3.shadow="colorNumberPicker" color3.defl=Colors.Off
-    //% brightness.min=5 brightness.max=100 brightness.defl=20
-    //% inlineInputMode=inline
-    export function setLedColors3(color1: number, color2: number, color3: number, brightness = 20) {
-        if (onSetLedColorsHandler3)
-            onSetLedColorsHandler3(color1, color2, color3, brightness) // v3 Ereignis Block auslösen, nur wenn benutzt
-        else
-            basic.setLedColor(color1) // v1 v2
-    }
 
 
-
-    //% group="RGB LEDs (nur bei Änderung)" subcategory="RGB LEDs"
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" advanced=1
     //% block="RGB LED %led %color0 %on %color1" weight=3
     //% led.shadow=basic_RgbLed
     //% color0.shadow="colorNumberPicker" color0.defl=Colors.Off
@@ -110,7 +113,7 @@ namespace basic { // rgbleds.ts color=#54C9C9
 
 
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" advanced=1
     //% block="RGB LEDs aus" weight=2
     export function setLedColorsOff() {
         setLedColors3(0, 0, 0)
