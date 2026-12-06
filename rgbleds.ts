@@ -43,9 +43,9 @@ namespace basic { // rgbleds.ts color=#54C9C9
 
 
 
-    // ========== group="RGB LEDs (Calliope v1 v2 v3)" subcategory="LEDs, Display" color=#54C9C9
+    // ========== group="RGB LEDs (Calliope v1 v2 v3)" subcategory="RGB LEDs" color=#54C9C9
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)"
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
     //% block="RGB LED %led %color || %on blinken %blinken Helligkeit %helligkeit \\%" weight=5
     //% led.shadow=basic_RgbLed
     //% color.shadow="colorNumberPicker" color.defl=Colors.Off
@@ -59,7 +59,7 @@ namespace basic { // rgbleds.ts color=#54C9C9
         }
         else if (led == eRgbLed.a) { // v1, v2: b und c wird ignoriert
             if (!on || (blinken && n_RgbLed == color)) // entweder aus .. oder an und blinken
-                color = 0 // Colors.Off // alle Farben aus = 0
+                color = 0 // Colors.Off // alle Farben aus = 0 (GitHub findet Colors nicht und schickt eine Mail)
 
             if (n_RgbLed != color) { // nur wenn Farbe geändert
                 n_RgbLed = color
@@ -69,7 +69,7 @@ namespace basic { // rgbleds.ts color=#54C9C9
     }
 
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)"
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
     //% block="RGB LEDs a %color1 b %color2 c %color3 || Helligkeit %helligkeit \\%" weight=4
     //% color1.shadow="colorNumberPicker" color1.defl=Colors.Off
     //% color2.shadow="colorNumberPicker" color2.defl=Colors.Off
@@ -83,7 +83,7 @@ namespace basic { // rgbleds.ts color=#54C9C9
             basic.setLedColor(color1) // v1 v2
     }
 
-    //% group="RGB LEDs (Calliope v1 v2 nur LED a)"
+    //% group="RGB LEDs (Calliope v1 v2 nur LED a)" subcategory="RGB LEDs"
     //% block="RGB LEDs aus" weight=3
     export function setLedColorsOff() {
         setLedColors3(0, 0, 0)
