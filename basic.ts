@@ -43,6 +43,15 @@ namespace basic // basic.ts
         return String.fromCharCode(code)
     }
 
+    //% group="Text (string)" subcategory=Funktionen
+    //% block="HEX %value %format" weight=4
+    export function hex(value: number, format: NumberFormat) {
+        let bu = Buffer.create(Buffer.sizeOfNumberFormat(format))
+        bu.setNumber(format, 0, value)
+        return bu.toHex()
+    }
+
+
 
 
     //% group="Logik (boolean)" subcategory=Funktionen
