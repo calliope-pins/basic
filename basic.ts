@@ -44,14 +44,34 @@ namespace basic // basic.ts
     }
 
     //% group="Text (string)" subcategory=Funktionen
-    //% block="HEX %value %format" weight=4
-    export function hex(value: number, format: NumberFormat) {
+    //% block="toHex %value %format" weight=4
+    //% format.defl=NumberFormat.UInt8LE
+    export function toHex(value: number, format: NumberFormat): string {
         let bu = Buffer.create(Buffer.sizeOfNumberFormat(format))
         bu.setNumber(format, 0, value)
         return bu.toHex()
     }
 
+    //% group="Text (string)" subcategory=Funktionen
+    //% block="parseInt %text || radix %radix" weight=3
+    //% radix.defl=16 radix.min=2 radix.max=36
+    export function parse_int(text: string, radix = 16): number {
+        return parseInt(text, radix)
+    }
 
+    //% group="Text (string)" subcategory=Funktionen
+    //% block="toUpperCase %text" weight=2
+    export function toUpperCase(text: string): string {
+        let result = ""
+        for (let i = 0; i < text.length; i++) {
+            let code = text.charCodeAt(i)
+            if (between(code, 97, 122))
+                result += String.fromCharCode(code - 32)
+            else
+                result += text.charAt(i)
+        }
+        return result
+    }
 
 
     //% group="Logik (boolean)" subcategory=Funktionen
@@ -66,7 +86,11 @@ namespace basic // basic.ts
         return (i0 >= i1 && i0 <= i2)
     }
 
-
+    //% group="Mathematik (number)" subcategory=Funktionen
+    //% block="isNaN %x " weight=5
+    export function isNaN(x: any) {
+        return Number.isNaN(x)
+    }
 
     //% group="Mathematik (number)" subcategory=Funktionen
     //% block="runden %x Kommastellen %digits" weight=4
