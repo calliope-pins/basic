@@ -15,7 +15,7 @@ namespace pins { // pins.ts
         C17 = DigitalPin.C17
     }
 
-    //% blockId=pins_eDigitalPins block="%pin" xblockHidden=true
+    //% blockId=pins_eDigitalPins block="%pin" blockHidden=true
     export function pins_eDigitalPins(pin: eDigitalPins): number {
         return pin
     }
@@ -57,7 +57,7 @@ namespace pins { // pins.ts
         C16 = AnalogPin.C16,
     }
 
-    //% blockId=pins_eAnalogPins block="%pin" xblockHidden=true
+    //% blockId=pins_eAnalogPins block="%pin" blockHidden=true
     export function pins_eAnalogPins(pin: eAnalogPins): number {
         return pin
     }
