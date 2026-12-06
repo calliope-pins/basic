@@ -59,7 +59,7 @@ namespace basic { // rgbleds.ts color=#54C9C9
         }
         else if (led == eRgbLed.a) { // v1, v2: b und c wird ignoriert
             if (!on || (blinken && n_RgbLed == color)) // entweder aus .. oder an und blinken
-                color = Colors.Off // alle Farben aus = 0
+                color = 0 // Colors.Off // alle Farben aus = 0
 
             if (n_RgbLed != color) { // nur wenn Farbe geändert
                 n_RgbLed = color
