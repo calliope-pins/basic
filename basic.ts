@@ -31,20 +31,20 @@ namespace basic // basic.ts
 
 
     //% group="ASCII HEX konvertieren" subcategory=Funktionen
-    //% block="Zeichencode aus Text %text || an %index" weight=6
+    //% block="Text %text → Zeichencode || Index %index" weight=6
     //% index.defl=0
     export function charCodeAt(text: string, index = 0): number {
         return text.charCodeAt(index)
     }
 
     //% group="ASCII HEX konvertieren" subcategory=Funktionen
-    //% block="Text aus Zeichencode %code"  weight=5
+    //% block="Zeichencode %code → Text (1 Zeichen)" weight=5
     export function fromCharCode(code: number): string {
         return String.fromCharCode(code)
     }
 
     //% group="ASCII HEX konvertieren" subcategory=Funktionen
-    //% block="HEX aus Zahl %value %format" weight=4
+    //% block="Zahl %value → HEX %format" weight=4
     //% format.defl=NumberFormat.UInt8LE
     export function to_hex(value: number, format: NumberFormat): string {
         let bu = Buffer.create(Buffer.sizeOfNumberFormat(format))
@@ -53,7 +53,7 @@ namespace basic // basic.ts
     }
 
     //% group="ASCII HEX konvertieren" subcategory=Funktionen
-    //% block="Zahl aus HEX %text || radix %radix" weight=3
+    //% block="HEX %text → Zahl || radix %radix" weight=3
     //% radix.defl=16 radix.min=2 radix.max=36
     export function parse_int(text: string, radix = 16): number {
         return parseInt(text, radix)
