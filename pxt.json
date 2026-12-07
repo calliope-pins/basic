@@ -13,7 +13,8 @@
         "basic-v3.ts",
         "motors.ts",
         "rgbleds.ts",
-        "pins.ts"
+        "pins.ts",
+        "4_digit_display.ts"
     ],
     "testFiles": [
         "test.ts"

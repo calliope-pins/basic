@@ -46,7 +46,7 @@ namespace basic // basic.ts
     //% group="ASCII HEX konvertieren" subcategory=Funktionen
     //% block="HEX aus Zahl %value %format" weight=4
     //% format.defl=NumberFormat.UInt8LE
-    export function toHex(value: number, format: NumberFormat): string {
+    export function to_hex(value: number, format: NumberFormat): string {
         let bu = Buffer.create(Buffer.sizeOfNumberFormat(format))
         bu.setNumber(format, 0, value)
         return bu.toHex()
